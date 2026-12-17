@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4285f4">
+  <title>CampBox — личный кабинет</title>
+  <link rel="stylesheet" href="ui-kit.css">
+</head>
+<body>
+  <header class="header" data-component="CampBox/Header">
+    <a class="brand" href="#orders">campbox</a>
+    <nav class="header-nav" aria-label="Личный кабинет">
+      <a class="account" href="#profile/parent"><img src="assets/b8ac2b9b030f58be.png" width="20" height="20" alt=""><strong>Ирина Речкина</strong></a>
+      <button class="button link" data-action="knowledge">База знаний</button>
+      <button class="button menu-toggle" data-action="menu" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Главная навигация"></aside>
+    <main class="main" id="app"></main>
+  </div>
+  <footer class="prototype-tools"><span>Кликабельный прототип · действия демонстрационные</span><button class="button link" data-action="demo">Сценарии и проверка лагерем</button></footer>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="ui-kit.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
