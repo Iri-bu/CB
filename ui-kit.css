@@ -14,3 +14,103 @@
 .columns>*{min-width:0}
 @media(max-width:960px){.columns{grid-template-columns:minmax(0,1fr)}}
 .ticket-qr img{display:block}
+/* Profiles opened from an order stay in a native modal dialog. */
+dialog.profile-dialog{width:min(768px,calc(100vw - 32px));max-height:90dvh;overflow:auto;scrollbar-gutter:stable}
+.profile-dialog .modal-head{position:sticky;top:0;background:var(--cb-surface-default);z-index:2}
+.profile-dialog .form-grid{width:100%}
+.profile-dialog .form-actions{position:sticky;bottom:-24px;padding:16px 0;margin-bottom:-24px;background:var(--cb-surface-default);border-top:1px solid var(--cb-border-default);z-index:1}
+@media(max-width:700px){dialog.profile-dialog{max-height:calc(100dvh - 24px);width:calc(100vw - 24px)}.profile-dialog .form-actions{bottom:-20px;margin-bottom:-20px;gap:12px}.profile-dialog .form-actions .button{flex:1}}
+.profile-dialog .radio input,.profile-dialog .radio input:checked{appearance:auto;background:none;box-shadow:none;outline:none}
+
+/* Order details: actions stay next to their own text. */
+.detail .copy-line{display:inline-flex;align-items:center;gap:8px;max-width:100%;vertical-align:top}
+.copy-line .copy-text{flex:0 1 auto;min-width:0}
+.copy-line .icon-button{flex:0 0 20px}
+.cancellation-line{display:inline-flex;align-items:center;gap:8px;max-width:100%;vertical-align:top}
+.cancellation-text{flex:0 1 auto;max-width:280px;min-width:0}
+.cancellation-line>.button{flex-shrink:0}
+
+.button.chat-icon{width:38px;height:38px;min-height:38px;padding:6px;flex-shrink:0}
+.chat-icon img{display:block;width:24px;height:24px;object-fit:contain}
+
+.signing-form .field{gap:8px}
+.password-control{display:block;position:relative}
+.password-control input{padding-right:44px}
+.password-control .icon-button{position:absolute;right:10px;top:10px;color:var(--cb-text-muted);width:20px;height:20px}
+.password-control [aria-pressed="true"] .eye-slash{display:none}
+
+/* Native radio controls: only the checked choice has a filled indicator. */
+.radio input,.radio input:checked{appearance:auto;background:none;box-shadow:none;outline:none;accent-color:var(--cb-action-primary)}
+
+.attachment-list{display:flex;flex-direction:column;gap:8px;min-width:0}
+.attachment-list:empty{display:none}
+.attachment-row{display:flex;align-items:center;gap:8px;min-width:0}
+.attachment-row .attachment-link{display:block;min-width:0;overflow-wrap:anywhere;line-height:20px}
+.attachment-delete{flex:0 0 24px;width:24px!important;height:24px;min-height:24px!important;font-size:22px;color:var(--cb-text-secondary)}
+.attachment-delete:hover{color:var(--cb-danger)}
+dialog.file-preview-dialog{width:min(960px,calc(100vw - 32px));max-height:90dvh}
+.file-preview-dialog .modal-head h3{min-width:0;overflow-wrap:anywhere}
+.attachment-preview-image{display:block;max-width:100%;max-height:65dvh;margin:0 auto;object-fit:contain}
+.attachment-preview-pdf{display:block;width:100%;height:65dvh;border:1px solid var(--cb-border-default);border-radius:4px}
+
+.alert.error{background:#fff1f1;border-color:#ffcdd2}
+
+/* Invoice layout: related information on the left, amount and action on the right. */
+.invoice{align-items:flex-start;justify-content:space-between;gap:24px;padding:20px 24px;flex-wrap:nowrap}
+.invoice-info{display:flex;flex-direction:column;gap:6px;min-width:0}
+.invoice-info>strong{font-size:16px;line-height:22px}
+.invoice .invoice-total{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex-shrink:0;margin-left:auto}
+.invoice-amount{font-size:20px;line-height:26px;font-weight:600;white-space:nowrap}
+.invoice-status{display:flex;align-items:center;gap:6px;font-size:14px;line-height:22px;font-weight:400;background:none;padding:0;border:0}
+.invoice-status.success{color:#659a57}
+.invoice-status.error{color:var(--cb-danger)}
+.invoice-status.warning{color:#996800}
+.invoice .invoice-total>.button{order:initial;flex:none;align-self:flex-end;min-width:104px;font-size:14px}
+@media(max-width:700px){.invoice{padding:16px;gap:12px}.invoice-info>p{font-size:12px;line-height:18px}.invoice-amount{font-size:18px}}
+
+/* CampBox/Booking card: registration, upcoming and completed variants from UI-kit. */
+.booking-card{gap:12px;padding:16px}.booking-content{display:flex;flex-direction:column;gap:12px}.booking-heading{display:flex;flex-direction:column;gap:4px}.booking-card .booking-status{display:flex;align-items:center;gap:4px;margin:0}.booking-card .progress{height:5px;border-radius:60px}.booking-progress{display:flex;flex-direction:column;gap:4px}.booking-actions{display:flex;gap:8px;margin-top:auto}.booking-actions>.button{margin:0;min-height:36px;padding:7px 12px}.booking-actions>.button:first-child{flex:1;min-width:0}
+
+.tab{display:inline-flex;align-items:center;gap:8px}.tab-error-indicator{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:20px;height:20px;border-radius:50%;background:var(--cb-danger,#c62828);color:#fff}
+
+/* Ready voucher: reminder and actions grouped opposite the QR. */
+.ticket-ready{gap:16px}.ticket-ready .ticket-content{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:24px;align-items:start}.ticket-details{display:flex;flex-direction:column;gap:16px;min-width:0}.ticket-ready .ticket-details .alert{border-color:var(--cb-info-border)}.ticket-actions{display:flex;flex-wrap:wrap;gap:8px}.ticket-ready .ticket-qr{display:flex;flex-direction:column;align-items:center;width:160px;gap:8px;text-align:center}.ticket-ready .ticket-qr p{font-size:12px;line-height:18px;margin:0;max-width:160px}.ticket-ready .ticket-qr img{width:120px;height:120px}
+@media(max-width:700px){.ticket-ready .ticket-content{grid-template-columns:1fr;gap:20px}.ticket-ready .ticket-qr{width:100%;flex-direction:row;text-align:left;justify-content:flex-start;gap:16px}.ticket-actions>.button{flex:1;white-space:normal}.ticket-ready .ticket-qr img{flex-shrink:0}}
+
+.profiles-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:880px}.profile-card{display:flex;flex-direction:column;align-items:flex-start;gap:24px}.profile-card>.button{margin-top:auto}.profile-completion{display:flex;align-items:center;gap:8px}.profile-card h3{overflow-wrap:anywhere}@media(max-width:700px){.profiles-grid{grid-template-columns:1fr;gap:16px}}
+
+.profile-name-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:700px){.profile-name-fields{grid-template-columns:1fr;gap:12px}}
+
+/* Shared field labels use secondary text; entered values retain primary text. */
+.field,.field>label{color:var(--cb-text-secondary)}.field .radio{color:var(--cb-text-primary)}
+
+.child-demographics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}@media(max-width:700px){.child-demographics{grid-template-columns:1fr;gap:12px}}
+
+/* Modal chrome stays visible; only the body scrolls. */
+dialog[open]{display:flex;flex-direction:column;overflow:hidden;max-height:90dvh}dialog .modal-head,dialog .modal-foot{flex-shrink:0;background:var(--cb-surface-default,#fff)}dialog .modal-body{min-height:0;overflow-y:auto;overscroll-behavior:contain}dialog.profile-dialog{overflow:hidden;scrollbar-gutter:auto}.profile-dialog .modal-head{position:static}.profile-dialog .modal-foot{justify-content:flex-start}
+@media(max-width:700px){dialog[open]{max-height:calc(100dvh - 24px)}}
+
+/* Compact header separated from navigation by the shared border token. */
+.header{height:60px;border-bottom:1px solid var(--cb-border-default)}.header .brand{font-size:24px;line-height:32px}.account>img{width:16px;height:16px;object-fit:contain}.workspace{min-height:calc(100vh - 60px)}
+@media(max-width:700px){.header{height:56px}.workspace{min-height:calc(100vh - 56px)}.sidebar{top:56px;min-height:calc(100vh - 56px)}}
+
+.detail .copy-address{display:inline;vertical-align:baseline}.copy-address .copy-text{display:inline}.copy-ending{white-space:nowrap}.copy-address .icon-button{display:inline-flex;margin-left:8px;vertical-align:middle;width:20px;height:20px}
+
+.button.chat-icon,.button.chat-icon:hover{border:0;background:transparent}
+
+.button.chat-icon{width:24px;height:24px;min-height:24px;padding:0}
+
+/* Read the document first; the signing action remains in the modal footer. */
+dialog.document-preview-dialog{width:min(920px,calc(100vw - 32px))}.document-preview-dialog .doc-preview{max-height:none}.agreement-pdf{display:flex;flex-direction:column;gap:12px;min-width:0}.agreement-pdf-frame{width:100%;height:min(60dvh,640px);min-height:240px;border:1px solid var(--cb-border-default);border-radius:4px;background:#fafafa}.agreement-pdf>.link{align-self:flex-start}@media(max-width:700px){dialog.document-preview-dialog{width:calc(100vw - 24px)}.document-preview-dialog .modal-head h3{font-size:18px;line-height:24px}.agreement-pdf-frame{height:55dvh}}
+
+.agreement-pages{display:flex;flex-direction:column;gap:16px;background:#f2f2f2;padding:8px;border:1px solid var(--cb-border-default);border-radius:4px}.agreement-page{display:block;width:100%;height:auto;background:#fff;box-shadow:0 1px 4px #0001}
+
+.packing-list{border-top:1px solid var(--cb-border-default);padding-top:16px}.packing-list>summary{cursor:pointer;color:var(--cb-text-link);font-weight:500;line-height:24px;padding:4px 0}.packing-list>ol{margin:12px 0 0;padding-left:24px;display:flex;flex-direction:column;gap:8px;color:var(--cb-text-secondary)}.packing-list li{padding-left:4px}
+
+.ticket-ready-title{display:flex;align-items:center;gap:8px}.ticket-ready-title>.icon{width:20px;height:20px}
+
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+body.testing-login{background:#f6f7f8}.testing-login>.header,.testing-login .sidebar,.testing-login>.prototype-tools{display:none}.testing-login .workspace{min-height:100dvh;display:block}.testing-login .main{max-width:none;min-height:100dvh;padding:32px 16px;display:grid;place-items:center}.login-card{width:min(440px,100%);background:#fff;border:1px solid var(--cb-border-default);border-radius:16px;padding:32px 48px;display:flex;flex-direction:column;align-items:stretch;gap:24px}.login-logo{width:200px;height:150px;object-fit:contain;align-self:center}.login-card .field{font-size:14px;line-height:22px;gap:8px}.login-card .form-control{height:44px}.login-card form{gap:20px}.login-submit{align-self:center;margin-top:4px;padding:10px 24px}.login-divider{display:flex;align-items:center;gap:16px;color:var(--cb-text-secondary)}.login-divider:before,.login-divider:after{content:'';height:1px;flex:1;background:var(--cb-border-default)}.login-vk{gap:12px}.login-vk img{border-radius:4px}.login-forgot{align-self:center}.login-password-field{position:relative}.login-password-field input{padding-right:40px}.login-password-toggle{position:absolute;right:12px;top:42px;color:var(--cb-text-muted)}body:not(.testing-moderator)>.prototype-tools{display:none}
+@media(max-width:480px){.testing-login .main{padding:16px}.login-card{padding:24px;gap:20px}.login-logo{width:180px;height:135px}}
+
+.testing-reset-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;padding:20px 16px;border-top:1px solid var(--cb-border-default);color:var(--cb-text-muted);font-size:12px}.testing-reset-bar .button{min-height:44px}.testing-login .testing-reset-bar{background:#f6f7f8}
